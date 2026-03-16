@@ -1,0 +1,162 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h3 class="mb-4">Enquiry Details</h3>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <table class="table table-bordered">
+        <tr>
+          <th width="200">Enquiry Date</th>
+          <td><%= new Date(enquiry.enquiry_date).toLocaleDateString() %></td>
+        </tr>
+
+        <tr>
+          <th>Name</th>
+          <td><%= enquiry.name %></td>
+        </tr>
+
+        <tr>
+          <th>Father Name</th>
+          <td><%= enquiry.father_name %></td>
+        </tr>
+
+        <tr>
+          <th>Mobile</th>
+          <td><%= enquiry.mobile %></td>
+        </tr>
+
+        <tr>
+          <th>Qualification</th>
+          <td><%= enquiry.qualification %></td>
+        </tr>
+
+        <tr>
+          <th>Course</th>
+          <td><%= enquiry.course_name %></td>
+        </tr>
+
+        <tr>
+          <th>Registration Fee</th>
+          <td><%= enquiry.registration_fee %></td>
+        </tr>
+
+        <tr>
+          <th>Fee Structure</th>
+          <td>
+            <%= enquiry.high_fee_amount %>
+            ×
+            <%= enquiry.high_fee_months %>
+            +
+            <%= enquiry.normal_fee_amount %>
+            ×
+            <%= enquiry.normal_fee_months %>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Exam Fee</th>
+          <td>
+            <%= enquiry.exam_fee %>
+            ×
+            <%= enquiry.exam_count %>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Total Fees</th>
+          <td>
+            <%
+      const highTotal = (enquiry.high_fee_amount || 0) * (enquiry.high_fee_months || 0);
+      const normalTotal = (enquiry.normal_fee_amount || 0) * (enquiry.normal_fee_months || 0);
+      const examTotal = (enquiry.exam_fee || 0) * (enquiry.exam_count || 0);
+      const reg = (enquiry.registration_fee || 0);
+
+      const totalFees = highTotal + normalTotal + examTotal + reg;
+    %>
+
+            <strong
+              >₹
+              <%= totalFees %></strong
+            >
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ADD FOLLOW-UP -->
+
+  <div class="card mb-4">
+    <div class="card-header bg-warning">Add Follow-up</div>
+
+    <div class="card-body">
+      <form action="/enquiries/followup/<%= enquiry.id %>" method="POST">
+        <div class="row">
+          <div class="col-md-3">
+            <input
+              type="date"
+              name="followup_date"
+              class="form-control"
+              value="<%= new Date().toISOString().split('T')[0] %>"
+              required
+            />
+          </div>
+
+          <div class="col-md-7">
+            <input
+              type="text"
+              name="message"
+              class="form-control"
+              placeholder="Write follow-up message..."
+              required
+            />
+          </div>
+
+          <div class="col-md-2">
+            <button class="btn btn-warning w-100">Add Follow-up</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOLLOW-UP HISTORY -->
+
+  <div class="card">
+    <div class="card-header bg-info text-white">Follow-up History</div>
+
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th width="150">Date</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if(followups.length > 0){ %> <% followups.forEach(f => { %>
+
+          <tr>
+            <td><%= new Date(f.followup_date).toLocaleDateString() %></td>
+            <td><%= f.message %></td>
+          </tr>
+
+          <% }) %>
+
+          <% } else { %>
+
+          <tr>
+            <td colspan="2" class="text-center">No Follow-ups Yet</td>
+          </tr>
+
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include("../layout/footer") %>

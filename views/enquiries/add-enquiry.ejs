@@ -1,0 +1,182 @@
+<%- include("../layout/header") %>
+
+<div class="container-fluid">
+<div class="row">
+
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+
+<h2 class="mb-4">Add Enquiry</h2>
+
+<form method="POST" action="/enquiries/add">
+
+<div class="card mb-4">
+
+<div class="card-header bg-primary text-white">
+Basic Details
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Date</label>
+<input type="date"
+name="enquiry_date"
+class="form-control"
+value="<%= new Date().toISOString().split('T')[0] %>">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Name</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Father Name</label>
+<input type="text" name="father_name" class="form-control">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Mobile</label>
+<input type="text" name="mobile" class="form-control" required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Qualification</label>
+<input type="text" name="qualification" class="form-control">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Course</label>
+
+<select name="course_id" class="form-control" required>
+
+<option value="">Select Course</option>
+
+<% courses.forEach(course => { %>
+
+<option value="<%= course.id %>">
+<%= course.course_name %>
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- FEE STRUCTURE -->
+
+<div class="card mb-4">
+
+<div class="card-header bg-success text-white">
+Fee Structure
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Registration Fee</label>
+<input type="number" name="registration_fee" class="form-control" min="0" required>
+</div>
+
+<div class="col-md-3 mb-3">
+<label>High Fee Months</label>
+<input type="number" name="high_fee_months" class="form-control" min="0">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>High Fee Amount</label>
+<input type="number" name="high_fee_amount" class="form-control" min="0">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Normal Fee Months</label>
+<input type="number" name="normal_fee_months" class="form-control" min="0">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<label>Normal Fee Amount</label>
+<input type="number" name="normal_fee_amount" class="form-control" min="0">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Exam Count</label>
+<input type="number" name="exam_count" class="form-control" min="0">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Exam Fee</label>
+<input type="number" name="exam_fee" class="form-control" min="0">
+</div>
+
+<div class="col-md-3 mb-3">
+<label>Total Course Fee</label>
+<input type="number" id="total_fee" class="form-control" readonly>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<button class="btn btn-primary btn-lg">Save Enquiry</button>
+
+</form>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+function calculateTotal(){
+
+let reg = parseFloat(document.querySelector("[name='registration_fee']").value) || 0;
+
+let highMonths = parseFloat(document.querySelector("[name='high_fee_months']").value) || 0;
+let highAmount = parseFloat(document.querySelector("[name='high_fee_amount']").value) || 0;
+
+let normalMonths = parseFloat(document.querySelector("[name='normal_fee_months']").value) || 0;
+let normalAmount = parseFloat(document.querySelector("[name='normal_fee_amount']").value) || 0;
+
+let examCount = parseFloat(document.querySelector("[name='exam_count']").value) || 0;
+let examFee = parseFloat(document.querySelector("[name='exam_fee']").value) || 0;
+
+let total =
+reg +
+(highMonths * highAmount) +
+(normalMonths * normalAmount) +
+(examCount * examFee);
+
+document.getElementById("total_fee").value = total;
+
+}
+
+document.querySelectorAll("input").forEach(input=>{
+input.addEventListener("input",calculateTotal);
+});
+
+</script>
+
+<%- include("../layout/footer") %>
+    

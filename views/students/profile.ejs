@@ -1,0 +1,311 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <div class="row mb-3">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <% if(student.photo){ %>
+
+          <img
+            src="/uploads/<%= student.photo %>"
+            width="120"
+            style="border-radius: 10px"
+          />
+
+          <% } else { %>
+
+          <img
+            src="/uploads/default.png"
+            width="120"
+            style="border-radius: 10px"
+          />
+
+          <% } %>
+
+          <h5 class="mt-2"><%= student.name %></h5>
+
+          <p>Roll No: <%= student.roll_no %></p>
+
+          <a
+            href="/students/edit/<%= student.id %>"
+            class="btn btn-warning btn-sm"
+          >
+            Edit Student
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card bg-info text-white text-center">
+            <div class="card-body">
+              <h6>Total Fee</h6>
+
+              <h4>
+                ₹
+                <%= student.total_fee %>
+              </h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-success text-white text-center">
+            <div class="card-body">
+              <h6>Paid</h6>
+
+              <h4>
+                ₹
+                <%= totalPaid %>
+              </h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-danger text-white text-center">
+            <div class="card-body">
+              <h6>Balance</h6>
+
+              <h4>
+                ₹
+                <%= balance %>
+              </h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-warning text-white text-center">
+            <div class="card-body">
+              <h6>Monthly Fee</h6>
+
+              <h4>
+                ₹
+                <%= monthlyFee %>
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>Student Information</h5>
+
+      <table class="table table-bordered">
+        <tr>
+          <th width="200">Father Name</th>
+          <td><%= student.father_name || "-" %></td>
+        </tr>
+
+        <tr>
+          <th>Mobile</th>
+          <td><%= student.mobile %></td>
+        </tr>
+
+        <tr>
+          <th>Course</th>
+          <td><%= student.course_name %></td>
+        </tr>
+
+        <tr>
+          <th>Registration Fee</th>
+          <td>
+            ₹
+            <%= student.registration_fee || 0 %>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Course Fee</th>
+          <td>
+            <% if(student.high_fee_amount){ %>
+            ₹
+            <%= student.high_fee_amount %>
+            ×
+            <%= student.high_fee_months %>
+            <% } %>
+
+            <% if(student.normal_fee_amount){ %>
+
+            * ₹
+            <%= student.normal_fee_amount %>
+            ×
+            <%= student.normal_fee_months %>
+            <% } %>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Exam Fee</th>
+          <td>
+            <% if(student.exam_fee){ %>
+            ₹
+            <%= student.exam_fee %>
+            ×
+            <%= student.exam_count || 1 %>
+            <% } else { %>
+            --------------
+
+            <% } %>
+          </td>
+        </tr>
+
+        <tr class="table-info">
+          <th>Total Fee</th>
+          <td><b>₹ <%= student.total_fee %></b></td>
+        </tr>
+
+        <tr>
+          <th>Paid</th>
+          <td>
+            ₹
+            <%= totalPaid %>
+          </td>
+        </tr>
+
+        <tr class="table-warning">
+          <th>Due</th>
+          <td>
+            ₹
+            <%= due %>
+          </td>
+        </tr>
+
+        <tr class="table-success">
+          <th>Advance</th>
+          <td>
+            ₹
+            <%= advance %>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Course Duration</th>
+          <td>
+            <%= totalMonths %>
+            Months
+          </td>
+        </tr>
+
+        <tr>
+          <th>Months Completed</th>
+          <td><%= monthsPassed + 1 %></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card border-warning mb-4">
+    <div class="card-body">
+      <h5 class="text-warning">Next Installment</h5>
+
+      <p>
+        <strong>Amount:</strong>
+        ₹
+        <%= monthlyFee %>
+
+        <br />
+
+        <strong>Due Date:</strong>
+        <%= nextDueDate.toLocaleDateString() %>
+
+        <br />
+
+        <strong>Pending From Last Month:</strong>
+        ₹
+        <%= due %>
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h5>Fee Ledger</h5>
+
+      <a href="/fees/add/<%= student.id %>" class="btn btn-success btn-sm mb-3">
+        Add Installment
+      </a>
+
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+            <th>Particular</th>
+            <th>Receipt</th>
+            <th>Amount</th>
+            <th>Mode</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% let runningBalance = student.total_fee; %>
+
+          <% if(fees.length === 0){ %>
+
+          <tr>
+            <td colspan="6" class="text-center">No payments recorded</td>
+          </tr>
+
+          <% } %>
+
+          <% fees.forEach(function(f){ %>
+
+          <% runningBalance -= f.amount; %>
+
+          <tr
+            class="<%= f.fee_type === 'registration' ? 'table-primary' : '' %>"
+          >
+            <td>
+              <%= new Date(f.payment_date).toLocaleDateString() %>
+            </td>
+
+            <td>
+              <%= f.particular %>
+            </td>
+
+            <td>
+              <%= f.receipt_no || "-" %>
+            </td>
+
+            <td>
+              ₹
+              <%= f.amount %>
+            </td>
+
+            <td>
+              <%= f.payment_mode %>
+            </td>
+
+            <td>
+              <% if(runningBalance < 0){ %>
+
+              <span class="text-success fw-bold">
+                Advance ₹ <%= Math.abs(runningBalance) %>
+              </span>
+
+              <% } else { %>
+
+              ₹
+              <%= runningBalance %>
+
+              <% } %>
+            </td>
+          </tr>
+
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include("../layout/footer") %>

@@ -1,0 +1,91 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h3>Registration Fee</h3>
+
+  <div class="card">
+    <div class="card-header bg-primary text-white">Student Information</div>
+
+    <div class="card-body">
+      <form method="POST">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label>Name</label>
+            <input
+              type="text"
+              class="form-control"
+              value="<%= student.name %>"
+              readonly
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label>Mobile</label>
+            <input
+              type="text"
+              class="form-control"
+              value="<%= student.mobile %>"
+              readonly
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label>Course</label>
+            <input
+              type="text"
+              class="form-control"
+              value="<%= student.course_name %>"
+              readonly
+            />
+          </div>
+        </div>
+
+        <hr />
+
+        <h5>Payment Details</h5>
+
+        <div class="row">
+          <div class="col-md-4">
+            <label>Registration Fee</label>
+
+            <input
+              type="number"
+              name="amount"
+              class="form-control"
+              value="<%= student.registration_fee %>"
+              required
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label>Payment Mode</label>
+
+            <select name="payment_mode" class="form-control">
+              <option value="Cash">💵 Cash</option>
+              <option value="UPI">📱 UPI</option>
+              <option value="Bank">🏦 Bank Transfer</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label>Date</label>
+
+            <input
+              type="date"
+              name="date"
+              class="form-control"
+              value="<%= new Date().toISOString().split('T')[0] %>"
+            />
+          </div>
+        </div>
+
+        <br />
+
+        <button class="btn btn-success">Save Payment</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("../layout/footer") %>

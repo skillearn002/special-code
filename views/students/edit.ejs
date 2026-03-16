@@ -1,0 +1,40 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h2>Edit Student</h2>
+  <form
+    action="/students/edit/<%= student.id %>"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="mb-3">
+      Roll No
+      <input
+        type="text"
+        name="roll_no"
+        value="<%= student.roll_no %>"
+        class="form-control"
+      />
+    </div>
+
+    <div class="mb-3">
+      DOB
+      <input
+        type="date"
+        name="dob"
+        value="<%= student.dob %>"
+        class="form-control"
+      />
+    </div>
+
+    <div class="mb-3">
+      Photo
+      <input type="file" name="photo" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Update Student</button>
+  </form>
+</div>
+
+<%- include("../layout/footer") %>

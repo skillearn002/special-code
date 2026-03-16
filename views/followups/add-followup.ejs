@@ -1,0 +1,29 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h3>Add Follow-up</h3>
+
+  <form action="/followups/add" method="POST">
+    <input type="hidden" name="enquiry_id" value="<%= enquiryId %>" />
+
+    <div class="mb-3">
+      <label>Follow-up Date</label>
+      <input type="date" name="followup_date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label>Remark</label>
+      <textarea name="remark" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Next Follow-up Date</label>
+      <input type="date" name="next_followup_date" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+  </form>
+</div>
+
+<%- include("../layout/footer") %>

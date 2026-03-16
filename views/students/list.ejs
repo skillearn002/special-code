@@ -1,0 +1,70 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h2 class="mb-4">Students</h2>
+
+  <div class="row">
+    <% students.forEach(function(s){ %>
+
+    <div class="col-md-3 mb-4">
+      <div class="card shadow student-card">
+        <div class="text-center pt-3">
+          <img
+            src="/uploads/<%= s.photo || 'default.png' %>"
+            class="student-photo"
+          />
+        </div>
+
+        <div class="card-body text-center">
+          <h5 class="student-name"><%= s.name %></h5>
+
+          <span class="badge bg-primary mb-2"> <%= s.course_name %> </span>
+
+          <p class="small text-muted">
+            Roll No: <%= s.roll_no || "-" %><br />
+            Mobile:
+            <%= s.mobile %>
+          </p>
+
+          <a
+            href="/students/profile/<%= s.id %>"
+            class="btn btn-primary btn-sm"
+          >
+            View Profile
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <% }) %>
+  </div>
+</div>
+
+<style>
+  .student-card {
+    border-radius: 10px;
+    transition: 0.3s;
+  }
+
+  .student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .student-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #2c7be5;
+  }
+
+  .student-name {
+    font-weight: 600;
+    margin-top: 10px;
+  }
+</style>
+
+<%- include("../layout/footer") %>
+  

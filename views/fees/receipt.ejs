@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>Fee Receipt</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .receipt {
+        width: 14cm;
+        height: 18cm;
+        background: white;
+        border: 2px solid #333;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+
+      /* HEADER */
+
+      .header {
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #2c7be5;
+        padding-bottom: 5px;
+        margin-bottom: 6px;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+      }
+
+      .title {
+        font-weight: bold;
+        font-size: 16px;
+        color: #2c7be5;
+      }
+
+      .address {
+        font-size: 10px;
+        color: #444;
+      }
+
+      /* TOP */
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        margin-bottom: 5px;
+      }
+
+      /* DETAILS */
+
+      .details {
+        border: 1px solid #333;
+        padding: 5px;
+        font-size: 11px;
+        margin-bottom: 6px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+      }
+
+      /* TABLE */
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-top: 5px;
+      }
+
+      th {
+        background: #e8f1ff;
+        border: 1px solid #333;
+        padding: 4px;
+      }
+
+      td {
+        border: 1px solid #333;
+        padding: 4px;
+      }
+
+      /* TOTAL */
+
+      .total {
+        margin-top: 5px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* WORDS */
+
+      .words {
+        font-size: 11px;
+        margin-top: 6px;
+        border-top: 1px dashed #999;
+        padding-top: 4px;
+      }
+
+      /* SIGN */
+
+      .sign {
+        margin-top: 25px;
+        text-align: right;
+        font-size: 11px;
+      }
+
+      /* BUTTONS */
+
+      .buttons {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      button,
+      a {
+        padding: 6px 15px;
+        background: #2c7be5;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        text-decoration: none;
+        cursor: pointer;
+        margin: 4px;
+      }
+
+      /* PRINT */
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .buttons {
+          display: none;
+        }
+
+        @page {
+          size: 14cm 18cm;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <div class="buttons">
+        <a href="/enquiries">Back to Enquiries</a>
+
+        <button onclick="window.print()">Print Receipt</button>
+      </div>
+
+      <div class="receipt">
+        <div class="header">
+          <div class="logo">
+            <img src="/logo.png" width="40" />
+          </div>
+
+          <div>
+            <div class="title">Skill Earn Education</div>
+            <div class="address">Faridabad, Haryana</div>
+          </div>
+        </div>
+
+        <div class="top">
+          <div>
+            S.No:
+            <%= receipt.id %>
+          </div>
+
+          <div>
+            Date:
+            <%= new Date(receipt.payment_date).toLocaleDateString() %>
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="row">
+            <div>
+              <b>Name:</b>
+              <%= receipt.name %>
+            </div>
+            <div>
+              <b>Roll No:</b>
+              <%= receipt.roll_no %>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <b>Father:</b>
+              <%= receipt.father_name || "-" %>
+            </div>
+            <div>
+              <b>Batch:</b>
+              <%= receipt.batch || "-" %>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <b>Course:</b>
+              <%= receipt.course_name %>
+            </div>
+            <div>
+              <b>Mobile:</b>
+              <%= receipt.mobile || "-" %>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <b>Mode:</b>
+              <%= receipt.payment_mode %>
+            </div>
+            <div>
+              <b>Type:</b>
+              <%= receipt.particular %>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <tr>
+            <th>Particular</th>
+            <th style="text-align: right">Amount</th>
+          </tr>
+
+          <tr>
+            <td><%= receipt.particular %></td>
+            <td style="text-align: right">₹ <%= receipt.amount %></td>
+          </tr>
+        </table>
+
+        <div class="total">
+          <div>Total</div>
+
+          <div>
+            ₹
+            <%= receipt.amount %>
+          </div>
+        </div>
+
+        <div class="words">
+          <b>Rupees in Words:</b>
+          <%= receipt.amount_words || "-" %>
+        </div>
+
+        <div class="sign">Authorised Sign</div>
+      </div>
+    </div>
+
+    <script>
+      setTimeout(() => {
+        window.history.back();
+      }, 3000);
+    </script>
+  </body>
+</html>

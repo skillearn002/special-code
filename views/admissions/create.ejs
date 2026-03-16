@@ -1,0 +1,78 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h3>Take Admission</h3>
+
+  <form action="/admissions/create/<%= enquiry.id %>" method="POST">
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <label>Student Name</label>
+            <input
+              type="text"
+              class="form-control"
+              value="<%= enquiry.name %>"
+              readonly
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label>Course</label>
+            <input
+              type="text"
+              class="form-control"
+              value="<%= enquiry.course_name %>"
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fee Structure Include -->
+
+    <%- include("../partials/feeStructure",{enquiry: enquiry}) %>
+
+    <div class="card">
+      <div class="card-header bg-success text-white">First Installment</div>
+
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <label>Amount</label>
+            <input type="number" name="amount" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label>Payment Mode</label>
+
+            <select name="payment_mode" class="form-control">
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Bank</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label>Date</label>
+
+            <input
+              type="date"
+              name="date"
+              class="form-control"
+              value="<%= new Date().toISOString().split('T')[0] %>"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br />
+
+    <button class="btn btn-success">Confirm Admission</button>
+  </form>
+</div>
+
+<%- include("../layout/footer") %>

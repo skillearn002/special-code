@@ -1,0 +1,123 @@
+<div class="card mb-3">
+  <div class="card-header bg-info text-white">
+    Fee Structure
+  </div>
+
+  <div class="card-body">
+
+```
+<div class="row mb-3">
+
+  <div class="col-md-3">
+    <label>Registration Fee</label>
+    <input
+      type="number"
+      name="registration_fee"
+      value="<%= enquiry.registration_fee || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>High Fee Amount</label>
+    <input
+      type="number"
+      name="high_fee_amount"
+      value="<%= enquiry.high_fee_amount || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>High Fee Months</label>
+    <input
+      type="number"
+      name="high_fee_months"
+      value="<%= enquiry.high_fee_months || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>Normal Fee Amount</label>
+    <input
+      type="number"
+      name="normal_fee_amount"
+      value="<%= enquiry.normal_fee_amount || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>Normal Fee Months</label>
+    <input
+      type="number"
+      name="normal_fee_months"
+      value="<%= enquiry.normal_fee_months || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>Exam Fee</label>
+    <input
+      type="number"
+      name="exam_fee"
+      value="<%= enquiry.exam_fee || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>Exam Count</label>
+    <input
+      type="number"
+      name="exam_count"
+      value="<%= enquiry.exam_count || '' %>"
+      class="form-control"
+    />
+  </div>
+
+  <div class="col-md-3">
+    <label>Total Fee</label>
+    <input
+      type="number"
+      name="total_fee"
+      id="total_fee"
+      class="form-control"
+      readonly
+    />
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+
+function calculateTotal(){
+
+let reg = Number(document.querySelector('[name="registration_fee"]').value) || 0
+
+let highAmount = Number(document.querySelector('[name="high_fee_amount"]').value) || 0
+let highMonths = Number(document.querySelector('[name="high_fee_months"]').value) || 0
+
+let normalAmount = Number(document.querySelector('[name="normal_fee_amount"]').value) || 0
+let normalMonths = Number(document.querySelector('[name="normal_fee_months"]').value) || 0
+
+let examFee = Number(document.querySelector('[name="exam_fee"]').value) || 0
+let examCount = Number(document.querySelector('[name="exam_count"]').value) || 0
+
+let total = reg + (highAmount * highMonths) + (normalAmount * normalMonths) + (examFee * examCount)
+
+document.getElementById("total_fee").value = total
+
+}
+
+document.querySelectorAll('input').forEach(input=>{
+input.addEventListener("input", calculateTotal)
+})
+
+</script>

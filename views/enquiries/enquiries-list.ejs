@@ -1,0 +1,105 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Enquiries</h2>
+    <a href="/enquiries/add" class="btn btn-success">Add Enquiry</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Course</th>
+            <th>Last Follow-up</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% enquiries.forEach(function(e){ %>
+
+          <tr
+            style="cursor: pointer"
+            onclick="window.location = '/enquiries/view/<%= e.id %>'"
+          >
+            <td>
+              <%= new Date(e.enquiry_date).toLocaleDateString() %>
+            </td>
+
+            <td>
+              <strong><%= e.name %></strong>
+            </td>
+
+            <td>
+              <%= e.mobile %>
+            </td>
+
+            <td>
+              <%= e.course_name || "-" %>
+            </td>
+
+            <td>
+              <% if(e.last_followup){ %>
+              <%= e.last_followup %>
+              <% } else { %>
+              <span class="text-muted">No follow-up</span>
+              <% } %>
+            </td>
+
+            <!-- Enquiry Status -->
+
+            <td>
+              <% if(e.status === "registered"){ %>
+
+              <span class="badge bg-success">Registered</span>
+
+              <% } else if(e.status === "admitted"){ %>
+
+              <span class="badge bg-primary">Admitted</span>
+
+              <% } else { %>
+
+              <span class="badge bg-secondary">Enquiry</span>
+
+              <% } %>
+            </td>
+
+            <!-- Action -->
+
+            <td onclick="event.stopPropagation()">
+              <% if(e.status === "enquiry"){ %>
+
+              <a
+                href="/fees/register/<%= e.id %>"
+                class="btn btn-success btn-sm"
+              >
+                Register
+              </a>
+
+              <% } else { %>
+
+              <a
+                href="/fees/receipt/<%= e.id %>/registration"
+                class="btn btn-info btn-sm"
+              >
+                Receipt
+              </a>
+              <% } %>
+            </td>
+          </tr>
+
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include("../layout/footer") %>

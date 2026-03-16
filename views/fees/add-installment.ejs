@@ -1,0 +1,31 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h2>Add Installment</h2>
+
+  <form method="POST">
+    <div class="mb-3">
+      Amount
+      <input type="number" name="amount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      Payment Mode
+      <select name="payment_mode" class="form-control">
+        <option>Cash</option>
+        <option>UPI</option>
+        <option>Bank</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      Date
+      <input type="date" name="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Save Installment</button>
+  </form>
+</div>
+
+<%- include("../layout/footer") %>

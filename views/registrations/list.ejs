@@ -1,0 +1,82 @@
+<%- include("../layout/header") %>
+<%- include("../layout/sidebar") %>
+
+<div class="col-md-10 p-4">
+  <h2 class="mb-4">Registered Students</h2>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Course</th>
+            <th>Receipt</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% students.forEach(function(s){ %>
+
+          <tr>
+            <td>
+              <%= new Date(s.enquiry_date).toLocaleDateString() %>
+            </td>
+
+            <td>
+              <strong><%= s.name %></strong>
+            </td>
+
+            <td>
+              <%= s.mobile %>
+            </td>
+
+            <td>
+              <%= s.course_name || "-" %>
+            </td>
+
+            <td>
+              <% if(s.status === "admitted"){ %>
+
+              <a
+                href="/fees/receipt/<%= s.id %>/installment"
+                class="btn btn-info btn-sm"
+              >
+                Receipt
+              </a>
+
+              <% } else { %>
+
+              <span class="badge bg-secondary"> Installment Pending </span>
+
+              <% } %>
+            </td>
+            <td>
+              <% if(s.status === "admitted"){ %>
+
+              <span class="badge bg-success">Admission Complete</span>
+
+              <% } else { %>
+
+              <a
+                href="/admissions/create/<%= s.id %>"
+                class="btn btn-success btn-sm"
+              >
+                Take Admission
+              </a>
+
+              <% } %>
+            </td>
+          </tr>
+
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include("../layout/footer") %>
